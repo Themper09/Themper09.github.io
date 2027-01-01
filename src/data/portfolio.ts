@@ -68,7 +68,7 @@ export const PROJECTS: ProjectItem[] = [
     action: 'Desarrollé Themper V1 con interfaz web y exportación de reportes en HTML y JSON.',
     impact: 'Escáner de seguridad web en línea con análisis de cabeceras, CORS, CVEs y DNS.',
     url: 'https://themperz.vercel.app',
-    image: '/themper-preview.png',
+    image: `${import.meta.env.BASE_URL}/themper-preview.png`,
     svgType: 'terminal-web',
   },
   {
