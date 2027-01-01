@@ -1,0 +1,539 @@
+---
+import { PROFILE } from '../data/portfolio';
+---
+
+<section class="contact" id="contacto">
+  <div class="sec-head">
+    <h2 data-i18n="contact.heading">Contáctame</h2>
+    <span class="mono" data-i18n="contact.tag">Disponible</span>
+  </div>
+
+  <div class="contact-shell">
+    <div class="contact-intro">
+      <h3 data-i18n="contact.inviteTitle">¿Tienes un proyecto o necesitas soporte?</h3>
+      <p data-i18n="contact.sub">
+        Escríbeme por el formulario, envíame un WhatsApp o copia mi correo y comenzamos a construir tu página.
+      </p>
+
+      <div class="quick-chips">
+        <button type="button" id="copy-email-btn" class="chip-btn" data-email={PROFILE.email}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="m3 7 9 6 9-6" />
+          </svg>
+          <span>{PROFILE.email}</span>
+          <span class="copy-tag" id="copy-tag" data-i18n="contact.copy">Copiar</span>
+        </button>
+
+        <a class="chip-btn" href={PROFILE.whatsappUrl} target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          <span>{PROFILE.phoneDisplay}</span>
+        </a>
+
+        <a
+          class="chip-btn"
+          href={PROFILE.linkedinUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="contact.cv"
+        >
+          Ver CV / PDF
+        </a>
+      </div>
+    </div>
+
+    <form class="contact-form" id="contact-form">
+      <div class="form-row">
+        <div class="field">
+          <label for="c-name" data-i18n="contact.nameLabel">Tu nombre</label>
+          <input id="c-name" name="name" type="text" required placeholder="Ej. Carlos Pérez" />
+        </div>
+        <div class="field">
+          <label for="c-email" data-i18n="contact.emailFieldLabel">Tu correo</label>
+          <input id="c-email" name="email" type="email" required placeholder="carlos@correo.com" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="c-message" data-i18n="contact.msgLabel">¿En qué te puedo ayudar?</label>
+        <textarea id="c-message" name="message" rows="3" required placeholder="Cuéntame si es reparación, automatización o página web..."></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="send-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m22 2-7 20-4-9-9-4Z" />
+            <path d="M22 2 11 13" />
+          </svg>
+          <span data-i18n="contact.send">Enviar mensaje</span>
+        </button>
+
+        <a class="wa-btn" href={PROFILE.whatsappUrl} target="_blank" rel="noopener noreferrer" data-i18n="contact.waDirect">
+          Ir directo a WhatsApp →
+        </a>
+      </div>
+      <p class="form-status" id="form-status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">{PROFILE.fullName}</div>
+      <p data-i18n="footer.bio">
+        Técnico en sistemas y desarrollador web en Barranquilla, Colombia.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h3 data-i18n="footer.contactTitle">Contacto</h3>
+      <a class="footer-contact-item" href={`mailto:${PROFILE.email}`}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="m3 7 9 6 9-6" />
+        </svg>
+        <span>{PROFILE.email}</span>
+      </a>
+      <a class="footer-contact-item" href={PROFILE.whatsappUrl} target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span>{PROFILE.phoneDisplay}</span>
+      </a>
+    </div>
+
+    <div class="footer-col">
+      <h3 data-i18n="footer.linksTitle">Enlaces rápidos</h3>
+      <div class="footer-links">
+        <a href="#inicio" data-i18n="nav.home">Inicio</a>
+        <a href="#servicios" data-i18n="nav.services">Servicios</a>
+        <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
+        <a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a>
+        <a href="#formacion" data-i18n="stack.edu">Formación</a>
+        <a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer">CV / PDF</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h3 data-i18n="footer.socialTitle">Redes</h3>
+      <div class="footer-social">
+        <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+          </svg>
+        </a>
+        <a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+            <rect x="2" y="9" width="4" height="12" />
+            <circle cx="4" cy="4" r="2" />
+          </svg>
+        </a>
+        <a href={`mailto:${PROFILE.email}`} aria-label="Correo" title="Correo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="m3 7 9 6 9-6" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span data-i18n="footer.rights">© 2027 Samuel David Díaz Díaz. Todos los derechos reservados.</span>
+    <a href="#inicio" class="back-top" data-i18n="footer.top">▲ Volver arriba</a>
+  </div>
+</footer>
+
+<style>
+  .contact {
+    padding: 46px 0 44px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .contact-shell {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 32px;
+    border-radius: 18px;
+    border: 1px solid var(--accent-border);
+    background: var(--surface-elevated);
+    box-shadow:
+      0 0 0 1px rgba(184, 233, 134, 0.08),
+      0 18px 42px rgba(0, 0, 0, 0.28);
+    display: grid;
+    gap: 26px;
+  }
+
+  .contact-intro h3 {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .contact-intro p {
+    margin-top: 8px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    max-width: 62ch;
+  }
+
+  .quick-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .chip-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-soft);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .chip-btn:hover {
+    border-color: var(--accent);
+    color: var(--text);
+    box-shadow: 0 0 14px rgba(184, 233, 134, 0.18);
+  }
+
+  .chip-btn svg {
+    width: 15px;
+    height: 15px;
+    color: var(--accent);
+  }
+
+  .copy-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    padding-left: 6px;
+    border-left: 1px solid var(--border);
+  }
+
+  .contact-form {
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .field {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .field label {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-soft);
+  }
+
+  .field input,
+  .field textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .field input:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(184, 233, 134, 0.16);
+  }
+
+  .field textarea {
+    resize: vertical;
+  }
+
+  .form-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+
+  .send-btn {
+    min-height: 44px;
+    padding: 10px 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    border-radius: 10px;
+    background: var(--accent);
+    color: var(--accent-text);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 0 22px rgba(184, 233, 134, 0.28);
+    transition: background-color 0.15s ease, box-shadow 0.2s ease, transform 0.15s ease;
+  }
+
+  .send-btn:hover {
+    background: var(--accent-hover);
+    box-shadow: 0 0 30px rgba(184, 233, 134, 0.48);
+    transform: translateY(-1px);
+  }
+
+  .send-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .wa-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .wa-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .form-status {
+    margin-top: 10px;
+    min-height: 18px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    color: var(--accent);
+  }
+
+  .site-footer {
+    padding-top: 44px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1.2fr 0.8fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  .footer-brand p {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    max-width: 34ch;
+  }
+
+  .footer-col h3 {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+
+  .footer-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    margin-bottom: 10px;
+    transition: color 0.15s ease;
+  }
+
+  .footer-contact-item:hover {
+    color: var(--text);
+  }
+
+  .footer-contact-item svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+  }
+
+  .footer-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 18px;
+  }
+
+  .footer-links a {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .footer-links a:hover {
+    color: var(--text);
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .footer-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .footer-social a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .footer-social svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 20px 0 0;
+    border-top: 1px solid var(--border);
+    margin-top: 36px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .back-top {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .back-top:hover {
+    color: var(--accent);
+  }
+
+  @media (max-width: 720px) {
+    .contact-shell {
+      padding: 22px 18px;
+    }
+    .form-row {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .form-actions {
+      flex-direction: column;
+    }
+    .send-btn,
+    .wa-btn {
+      width: 100%;
+    }
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  import { PROFILE } from '../data/portfolio';
+
+  const copyBtn = document.getElementById('copy-email-btn');
+  const copyTag = document.getElementById('copy-tag');
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const status = document.getElementById('form-status');
+
+  copyBtn?.addEventListener('click', async () => {
+    const email = copyBtn.getAttribute('data-email') || PROFILE.email;
+    try {
+      await navigator.clipboard.writeText(email);
+      if (copyTag) {
+        copyTag.textContent = document.documentElement.lang === 'en' ? 'Copied' : 'Copiado';
+        setTimeout(() => {
+          copyTag.textContent = document.documentElement.lang === 'en' ? 'Copy' : 'Copiar';
+        }, 2000);
+      }
+    } catch {
+      window.location.href = `mailto:${email}`;
+    }
+  });
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const name = String(data.get('name') ?? '').trim();
+    const email = String(data.get('email') ?? '').trim();
+    const message = String(data.get('message') ?? '').trim();
+
+    const mailSubject = encodeURIComponent(`[Portafolio] Mensaje de ${name}`);
+    const mailBody = encodeURIComponent(`Nombre: ${name}\nCorreo: ${email}\n\n${message}`);
+    window.location.href = `mailto:${PROFILE.email}?subject=${mailSubject}&body=${mailBody}`;
+
+    if (status) {
+      status.textContent =
+        document.documentElement.lang === 'en'
+          ? 'Opening your email client...'
+          : 'Abriendo tu cliente de correo...';
+    }
+  });
+</script>

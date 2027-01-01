@@ -1,0 +1,327 @@
+---
+import { PROFILE, SERVICES } from '../data/portfolio';
+---
+
+<section class="section" id="sobre-mi">
+  <div class="sec-head">
+    <h2 data-i18n="about.heading">Sobre mí</h2>
+    <span class="mono" data-i18n="about.tag">Perfil</span>
+  </div>
+  <div class="about-grid">
+    <figure class="about-card-3d">
+      <div class="card-3d-wrapper">
+        <img
+          src="/foto-samuel.jpg"
+          alt="Samuel Díaz, técnico en sistemas y desarrollador web en Barranquilla"
+          class="cover-image"
+          width="400"
+          height="500"
+          loading="lazy"
+        />
+      </div>
+      <img
+        src="/foto-samuel.jpg"
+        alt=""
+        aria-hidden="true"
+        class="character-pop"
+        width="400"
+        height="500"
+        loading="lazy"
+      />
+      <div class="card-3d-title mono">SAMUEL DIAZ</div>
+    </figure>
+
+    <p class="about-lead" data-i18n="about.lead">
+      Técnico laboral en sistemas informáticos enfocado en entornos corporativos y empresas. Me dedico al soporte preventivo y correctivo de infraestructura de cómputo, la administración de bases de datos y el desarrollo de aplicaciones y herramientas web a la medida. Trabajo con foco en soluciones confiables, ordenadas y escalables para optimizar la operación de equipos y sistemas.
+    </p>
+
+    <div class="about-meta">
+      <div class="meta-item">
+        <span class="mono" data-i18n="about.servicesLabel">Servicios</span>
+        <p data-i18n="about.servicesValue">Reparación, bases de datos, desarrollo</p>
+      </div>
+      <div class="meta-item">
+        <span class="mono" data-i18n="about.locationLabel">Ubicación</span>
+        <p>{PROFILE.location}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="servicios">
+  <div class="sec-head">
+    <h2 data-i18n="services.heading">Servicios</h2>
+    <span class="mono" data-i18n="services.tag">0{SERVICES.length} áreas</span>
+  </div>
+
+  <div class="marquee" aria-label="Carrusel automático de servicios">
+    <div class="marquee-track">
+      {
+        SERVICES.map((service, index) => (
+          <article class="service-card">
+            <span class="service-num mono">0{index + 1}</span>
+            <h3>{service.name}</h3>
+            <p>{service.detail}</p>
+          </article>
+        ))
+      }
+      {
+        SERVICES.map((service, index) => (
+          <article class="service-card" aria-hidden="true">
+            <span class="service-num mono">0{index + 1}</span>
+            <h3>{service.name}</h3>
+            <p>{service.detail}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(180px, 240px) minmax(0, 62ch) minmax(180px, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  .about-card-3d {
+    margin: 0;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 0 18px 16px;
+    perspective: 2500px;
+    cursor: pointer;
+  }
+
+  .card-3d-wrapper {
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: all 0.5s ease;
+    z-index: 1;
+  }
+
+  .cover-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .card-3d-wrapper::before,
+  .card-3d-wrapper::after {
+    content: "";
+    opacity: 0;
+    width: 100%;
+    height: 90px;
+    transition: all 0.5s ease;
+    position: absolute;
+    left: 0;
+    pointer-events: none;
+  }
+
+  .card-3d-wrapper::before {
+    top: 0;
+    height: 100%;
+    background-image: linear-gradient(
+      to top,
+      transparent 46%,
+      rgba(12, 13, 19, 0.45) 68%,
+      rgba(12, 13, 19, 0.85) 97%
+    );
+  }
+
+  .card-3d-wrapper::after {
+    bottom: 0;
+    opacity: 0.75;
+    background-image: linear-gradient(
+      to bottom,
+      transparent 46%,
+      rgba(12, 13, 19, 0.45) 68%,
+      rgba(12, 13, 19, 0.88) 97%
+    );
+  }
+
+  .about-card-3d:hover .card-3d-wrapper {
+    transform: perspective(900px) translateY(-5%) rotateX(22deg) translateZ(0);
+    box-shadow: 2px 30px 30px -8px rgba(0, 0, 0, 0.65);
+    border-color: var(--accent-border);
+  }
+
+  .about-card-3d:hover .card-3d-wrapper::before,
+  .about-card-3d:hover .card-3d-wrapper::after {
+    opacity: 1;
+  }
+
+  .about-card-3d:hover .card-3d-wrapper::after {
+    height: 120px;
+  }
+
+  .character-pop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+    opacity: 0;
+    transition: all 0.5s ease;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .about-card-3d:hover .character-pop {
+    opacity: 1;
+    transform: translate3d(0%, -14%, 90px) scale(1.03);
+    box-shadow: 0 20px 35px rgba(0, 0, 0, 0.45);
+  }
+
+  .card-3d-title {
+    position: relative;
+    z-index: 3;
+    padding: 5px 12px;
+    border-radius: 6px;
+    background: rgba(12, 12, 13, 0.78);
+    color: var(--accent);
+    border: 1px solid rgba(184, 233, 134, 0.35);
+    transition: transform 0.5s ease;
+    pointer-events: none;
+  }
+
+  .about-card-3d:hover .card-3d-title {
+    transform: translate3d(0%, -24px, 100px);
+  }
+
+  .about-lead {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-soft);
+    max-width: 62ch;
+  }
+
+  .about-meta {
+    display: grid;
+    gap: 18px;
+    padding-left: 20px;
+    border-left: 1px solid var(--border);
+  }
+
+  .meta-item {
+    display: grid;
+    gap: 4px;
+  }
+
+  .meta-item p {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  .marquee {
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 20px;
+    width: max-content;
+    animation: servicesMarquee 32s linear infinite;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  .service-card {
+    flex: 0 0 320px;
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-elevated);
+    transition: border-color 0.2s ease;
+  }
+
+  .service-card:hover {
+    border-color: var(--accent-border);
+  }
+
+  .service-num {
+    display: block;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .service-card h3 {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+
+  .service-card p {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+
+  @keyframes servicesMarquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      overflow-x: auto;
+      mask-image: none;
+      -webkit-mask-image: none;
+    }
+    .marquee-track {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .about-grid {
+      grid-template-columns: minmax(160px, 200px) 1fr;
+    }
+    .about-meta {
+      grid-column: 1 / -1;
+      grid-template-columns: 1fr 1fr;
+      padding-left: 0;
+      border-left: none;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .about-meta {
+      grid-template-columns: 1fr;
+    }
+    .service-card {
+      flex: 0 0 270px;
+    }
+  }
+</style>

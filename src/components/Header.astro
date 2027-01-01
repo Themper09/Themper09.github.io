@@ -1,0 +1,212 @@
+---
+import { PROFILE } from '../data/portfolio';
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <a
+      href="/"
+      id="nav-brand"
+      class="brand"
+      aria-label={`Inicio - ${PROFILE.brand}`}
+    >
+      {PROFILE.brand}
+    </a>
+    <nav aria-label="Navegación principal">
+      <a href="#inicio" data-i18n="nav.home">Inicio</a>
+      <a href="#servicios" data-i18n="nav.services">Servicios</a>
+      <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
+      <a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a>
+      <a href="#contacto" data-i18n="nav.contact">Contacto</a>
+    </nav>
+    <div class="header-actions">
+      <button
+        type="button"
+        id="lang-toggle"
+        class="lang-btn"
+        aria-label="Cambiar idioma a inglés"
+        title="Español / English"
+      >
+        EN
+      </button>
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-btn"
+        aria-label="Cambiar entre tema claro y oscuro"
+        title="Cambiar tema"
+      >
+        <svg
+          id="icon-sun"
+          class="theme-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg
+          id="icon-moon"
+          class="theme-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    width: 100%;
+    background: var(--header-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 16px;
+    padding: 8px clamp(20px, 4vw, 64px);
+  }
+
+  .brand {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  nav {
+    justify-self: center;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.15s ease;
+    white-space: nowrap;
+  }
+
+  nav a:hover {
+    color: var(--text);
+  }
+
+  .header-actions {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .lang-btn,
+  .theme-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    opacity: 0.72;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+
+  .lang-btn {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+  }
+
+  .lang-btn:hover,
+  .theme-btn:hover {
+    opacity: 1;
+  }
+
+  .theme-icon {
+    width: 17px;
+    height: 17px;
+    display: none;
+  }
+
+  :global(html[data-theme='dark']) #icon-sun,
+  :global(html:not([data-theme='light'])) #icon-sun {
+    display: block;
+  }
+
+  :global(html[data-theme='light']) #icon-moon {
+    display: block;
+  }
+
+  @media (max-width: 760px) {
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      padding: 6px 18px;
+      gap: 4px 12px;
+    }
+    nav {
+      order: 3;
+      width: 100%;
+      justify-content: center;
+      gap: 10px;
+    }
+    nav a {
+      min-height: 36px;
+      font-size: 11px;
+    }
+  }
+</style>
+
+<script>
+  const themeBtn = document.getElementById('theme-toggle');
+
+  themeBtn?.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme') || 'dark';
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+  });
+</script>
