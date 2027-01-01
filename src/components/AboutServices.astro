@@ -28,7 +28,6 @@ import { PROFILE, SERVICES } from '../data/portfolio';
         height="500"
         loading="lazy"
       />
-      <div class="card-3d-title mono">SAMUEL DIAZ</div>
     </figure>
 
     <div class="about-body">
@@ -220,22 +219,6 @@ import { PROFILE, SERVICES } from '../data/portfolio';
     opacity: 1;
     transform: translate3d(0%, -14%, 90px) scale(1.03);
     box-shadow: 0 20px 35px rgba(0, 0, 0, 0.45);
-  }
-
-  .card-3d-title {
-    position: relative;
-    z-index: 3;
-    padding: 5px 12px;
-    border-radius: 6px;
-    background: rgba(12, 12, 13, 0.78);
-    color: var(--accent);
-    border: 1px solid rgba(184, 233, 134, 0.35);
-    transition: transform 0.5s ease;
-    pointer-events: none;
-  }
-
-  .about-card-3d:hover .card-3d-title {
-    transform: translate3d(0%, -24px, 100px);
   }
 
   .about-body {
