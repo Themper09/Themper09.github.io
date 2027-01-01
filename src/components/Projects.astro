@@ -1,0 +1,386 @@
+---
+import { PROJECTS } from '../data/portfolio';
+---
+
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css"
+/>
+
+<section class="section" id="proyectos">
+  <div class="sec-head">
+    <h2 data-i18n="projects.heading">Proyectos y experiencia</h2>
+    <span class="mono" id="project-count">0{PROJECTS.length} seleccionados</span>
+  </div>
+
+  <div class="filters" role="group" aria-label="Filtrar proyectos por categoría">
+    <button type="button" class="on" data-f="all" data-i18n="projects.all">Todos</button>
+    <button type="button" data-f="dev" data-i18n="projects.dev">Desarrollo</button>
+    <button type="button" data-f="soporte" data-i18n="projects.support">Soporte</button>
+  </div>
+
+  <div class="swiper projectSwiper" id="project-swiper">
+    <div class="swiper-wrapper" id="swiper-wrapper">
+      {
+        PROJECTS.map((project) => (
+          <article class="swiper-slide proj-slide" data-c={project.category}>
+            <div class="slide-visual" aria-hidden="true">
+              {project.image ? (
+                <img src={project.image} alt={project.title} class="slide-photo" loading="lazy" />
+              ) : (
+                <>
+                  {project.svgType === 'terminal-web' && (
+                    <svg viewBox="0 0 400 220">
+                      <rect width="400" height="220" fill="#0d0d10" />
+                      <rect x="0" y="0" width="400" height="28" fill="#16161b" />
+                      <circle cx="18" cy="14" r="3.5" fill="#b8e986" />
+                      <circle cx="32" cy="14" r="3.5" fill="#3a3a44" />
+                      <rect x="34" y="54" width="100" height="7" fill="#b8e986" />
+                      <rect x="34" y="72" width="220" height="7" fill="#2f2f37" />
+                      <rect x="52" y="94" width="170" height="7" fill="#45454f" />
+                      <rect x="52" y="116" width="130" height="7" fill="#2f2f37" />
+                      <rect x="34" y="144" width="80" height="7" fill="#ecebe8" opacity=".55" />
+                      <rect x="34" y="166" width="250" height="7" fill="#2f2f37" />
+                    </svg>
+                  )}
+                  {project.svgType === 'hardware' && (
+                    <svg viewBox="0 0 400 220">
+                      <rect width="400" height="220" fill="#101013" />
+                      <rect x="128" y="34" width="144" height="92" rx="4" fill="#1a1a20" stroke="#3a3a44" />
+                      <rect x="140" y="46" width="120" height="68" fill="#0c0c0d" />
+                      <path d="M138 142 L262 142 L248 168 L152 168Z" fill="#22222a" />
+                      <circle cx="200" cy="155" r="6" fill="#b8e986" />
+                    </svg>
+                  )}
+                  {project.svgType === 'mobile-web' && (
+                    <svg viewBox="0 0 400 220">
+                      <rect width="400" height="220" fill="#0d0d10" />
+                      <rect x="142" y="20" width="116" height="180" rx="10" fill="#16161b" stroke="#3a3a44" />
+                      <rect x="176" y="27" width="48" height="5" rx="2.5" fill="#2f2f37" />
+                      <rect x="155" y="48" width="90" height="44" fill="#b8e986" opacity=".88" />
+                      <rect x="155" y="102" width="68" height="6" fill="#45454f" />
+                      <rect x="155" y="116" width="90" height="6" fill="#2f2f37" />
+                      <rect x="155" y="130" width="76" height="6" fill="#2f2f37" />
+                      <rect x="155" y="152" width="44" height="13" fill="#ecebe8" opacity=".55" />
+                    </svg>
+                  )}
+                  <span class="soon-overlay mono" data-i18n="projects.soon">Disponible pronto</span>
+                </>
+              )}
+              <span class="slide-badge mono">{project.number} · {project.year}</span>
+            </div>
+
+            <div class="slide-body">
+              <div class="slide-top">
+                <span class="mono slide-cat">{project.categoryLabel}</span>
+                <h3>{project.title}</h3>
+                <p class="summary-line">{project.impact}</p>
+                <div class="desc">{project.stack}</div>
+              </div>
+
+              {project.url ? (
+                <a
+                  class="view-link"
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-i18n="projects.view"
+                >
+                  Visualizar proyecto →
+                </a>
+              ) : (
+                <span class="view-link soon-btn" data-i18n="projects.soon">
+                  Disponible pronto
+                </span>
+              )}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="swiper-pagination"></div>
+    <div class="swiper-button-prev" aria-label="Proyecto anterior"></div>
+    <div class="swiper-button-next" aria-label="Siguiente proyecto"></div>
+  </div>
+</section>
+
+<style>
+  .filters {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+
+  .filters button {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 12px;
+    min-height: 36px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: 0.15s ease;
+  }
+
+  .filters button:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+
+  .filters button.on {
+    background: var(--pill-bg);
+    color: var(--pill-text);
+    border-color: var(--pill-bg);
+  }
+
+  .projectSwiper {
+    width: 100%;
+    padding: 20px 0 52px;
+    contain: layout style;
+  }
+
+  .proj-slide {
+    width: 340px;
+    height: auto;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-elevated);
+    display: flex;
+    flex-direction: column;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    will-change: transform;
+    transition: border-color 0.2s ease;
+  }
+
+  .proj-slide.swiper-slide-active {
+    border-color: var(--accent-border);
+  }
+
+  .slide-visual {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .slide-visual svg,
+  .slide-photo {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  .soon-overlay {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(12, 12, 13, 0.84);
+    color: var(--accent);
+    border: 1px solid rgba(184, 233, 134, 0.4);
+  }
+
+  .soon-btn {
+    opacity: 0.72;
+    cursor: default;
+    border-style: dashed;
+  }
+
+  .soon-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+
+  .slide-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: rgba(12, 12, 13, 0.78);
+    color: #ecebe8;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .slide-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 20px;
+  }
+
+  .slide-cat {
+    color: var(--accent);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .slide-body h3 {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--text);
+  }
+
+  .summary-line {
+    margin-top: 8px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text-soft);
+  }
+
+  .desc {
+    margin-top: 8px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .view-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .view-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .projectSwiper :global(.swiper-button-next),
+  .projectSwiper :global(.swiper-button-prev) {
+    color: var(--text);
+    width: 40px;
+    height: 40px;
+    border-radius: 9999px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+  }
+
+  .projectSwiper :global(.swiper-button-next::after),
+  .projectSwiper :global(.swiper-button-prev::after) {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .projectSwiper :global(.swiper-pagination-bullet) {
+    background: var(--text-muted);
+    opacity: 0.45;
+  }
+
+  .projectSwiper :global(.swiper-pagination-bullet-active) {
+    background: var(--accent);
+    opacity: 1;
+  }
+
+  @media (max-width: 560px) {
+    .projectSwiper {
+      padding: 12px 0 44px;
+    }
+    .proj-slide {
+      width: min(82vw, 300px);
+    }
+    .slide-body {
+      padding: 16px;
+      gap: 14px;
+    }
+    .projectSwiper :global(.swiper-button-next),
+    .projectSwiper :global(.swiper-button-prev) {
+      display: none;
+    }
+  }
+</style>
+
+<script is:inline src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+<script is:inline>
+  (() => {
+    const wrapper = document.getElementById('swiper-wrapper');
+    const countLabel = document.getElementById('project-count');
+    const filterBtns = document.querySelectorAll('.filters button');
+    if (!wrapper || typeof Swiper === 'undefined') return;
+
+    const originalSlides = Array.from(wrapper.querySelectorAll('.proj-slide')).map((el) =>
+      el.cloneNode(true)
+    );
+
+    let swiperInstance = null;
+
+    const initSwiper = () => {
+      if (swiperInstance) {
+        swiperInstance.destroy(true, true);
+      }
+      const slideCount = wrapper.querySelectorAll('.proj-slide').length;
+      swiperInstance = new Swiper('.projectSwiper', {
+        effect: 'coverflow',
+        grabCursor: true,
+        centeredSlides: true,
+        loop: slideCount >= 3,
+        slidesPerView: 'auto',
+        speed: 420,
+        touchRatio: 1.2,
+        watchSlidesProgress: true,
+        coverflowEffect: {
+          rotate: 32,
+          stretch: 0,
+          depth: 90,
+          modifier: 1,
+          slideShadows: false,
+        },
+        pagination: {
+          el: '.swiper-pagination',
+          clickable: true,
+        },
+        navigation: {
+          nextEl: '.swiper-button-next',
+          prevEl: '.swiper-button-prev',
+        },
+        slideToClickedSlide: true,
+      });
+    };
+
+    initSwiper();
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach((b) => b.classList.remove('on'));
+        btn.classList.add('on');
+        const f = btn.dataset.f || 'all';
+
+        const matching = originalSlides.filter(
+          (slide) => f === 'all' || slide.getAttribute('data-c') === f
+        );
+
+        wrapper.replaceChildren(...matching.map((s) => s.cloneNode(true)));
+        if (countLabel) {
+          const isEn = document.documentElement.lang === 'en';
+          countLabel.textContent = `${String(matching.length).padStart(2, '0')} ${isEn ? 'selected' : 'seleccionados'}`;
+        }
+        initSwiper();
+      });
+    });
+  })();
+</script>

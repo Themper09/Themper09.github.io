@@ -1,0 +1,337 @@
+---
+import { PROFILE } from '../data/portfolio';
+---
+
+<section class="hero" id="inicio">
+  <canvas id="hero-water" class="hero-water" aria-hidden="true"></canvas>
+  <div id="hero-scroll-sentinel" class="hero-sentinel" aria-hidden="true"></div>
+  <div class="eyebrow" data-i18n="hero.eyebrow">{PROFILE.eyebrow}</div>
+  <h1>
+    <span class="sr-only" data-i18n="hero.seo">{PROFILE.seoHeadline}</span>
+    <span class="hero-name" aria-hidden="true">SAMUEL DIAZ</span>
+  </h1>
+  <p class="slogan" data-i18n="hero.slogan">{PROFILE.slogan}</p>
+  <p class="summary" data-i18n="hero.summary">{PROFILE.summary}</p>
+
+  <div class="hero-cta">
+    <a
+      class="btn-primary"
+      href={PROFILE.whatsappUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-i18n="hero.ctaPrimary"
+    >
+      Escríbeme por WhatsApp
+    </a>
+    <a class="btn-ghost" href="#proyectos" data-i18n="hero.ctaSecondary">Ver proyectos</a>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: calc(100dvh - 61px);
+    padding: 48px 0 64px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero > *:not(.hero-water):not(.hero-sentinel) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-water {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero-sentinel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 120px;
+    pointer-events: none;
+  }
+
+  .eyebrow {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 26px;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    margin: 0;
+  }
+
+  .hero-name {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(38px, 5vw, 66px);
+    line-height: 1;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .slogan {
+    margin-top: 16px;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 1.25;
+    color: var(--text-subtle);
+    white-space: nowrap;
+  }
+
+  .summary {
+    margin-top: 22px;
+    max-width: 52ch;
+    color: var(--text-muted);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.55;
+  }
+
+  .hero-cta {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+  }
+
+  .btn-primary,
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 20px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-text);
+    border: 1px solid var(--accent);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(184, 233, 134, 0.08);
+  }
+
+  .proof-strip {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 20px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 760px) {
+    .slogan {
+      font-size: 19px;
+      white-space: normal;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .hero {
+      min-height: calc(100dvh - 57px);
+      padding: 28px 0 44px;
+    }
+    .eyebrow {
+      font-size: 21px;
+      margin-bottom: 8px;
+    }
+    .hero-name {
+      font-size: clamp(32px, 9.5vw, 44px);
+      letter-spacing: 0.06em;
+      white-space: normal;
+    }
+    .slogan {
+      margin-top: 14px;
+      font-size: 18px;
+    }
+    .summary {
+      margin-top: 16px;
+      font-size: 15px;
+    }
+    .hero-cta {
+      flex-direction: column;
+      width: 100%;
+      margin-top: 22px;
+      gap: 10px;
+    }
+    .btn-primary,
+    .btn-ghost {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  const canvas = document.getElementById('hero-water') as HTMLCanvasElement | null;
+  const ctx = canvas?.getContext('2d');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (canvas && ctx && !reducedMotion) {
+    let width = 0;
+    let height = 0;
+    let t = 0;
+
+    interface Drop {
+      x: number;
+      y: number;
+      r: number;
+      vy: number;
+      alpha: number;
+    }
+
+    interface Ripple {
+      x: number;
+      y: number;
+      r: number;
+      maxR: number;
+      alpha: number;
+    }
+
+    const drops: Drop[] = [];
+    const ripples: Ripple[] = [];
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const spawnDrop = (randomY = false): Drop => ({
+      x: Math.random() * (width || 1200),
+      y: randomY ? Math.random() * (height || 700) : -12,
+      r: 1.5 + Math.random() * 2.2,
+      vy: 0.7 + Math.random() * 1.1,
+      alpha: 0.16 + Math.random() * 0.22,
+    });
+
+    resize();
+    for (let i = 0; i < 22; i++) drops.push(spawnDrop(true));
+    window.addEventListener('resize', resize);
+
+    const draw = () => {
+      t += 0.014;
+      ctx.clearRect(0, 0, width, height);
+
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      const waveColor = isLight ? '37, 99, 235' : '184, 233, 134';
+      const mistColor = isLight ? '15, 23, 42' : '236, 235, 232';
+      const rippleColor = isLight ? '6, 182, 212' : '184, 233, 134';
+
+      // Subtle layered water waves moving across the lower background
+      for (let layer = 0; layer < 3; layer++) {
+        ctx.beginPath();
+        const baseY = height * (0.68 + layer * 0.08);
+        const amp = 12 + layer * 5;
+        const freq = 0.0045 - layer * 0.0008;
+        const speed = t * (1 + layer * 0.35);
+
+        ctx.moveTo(0, height);
+        for (let x = 0; x <= width; x += 24) {
+          const y = baseY + Math.sin(x * freq + speed) * amp + Math.cos(x * freq * 0.6 - speed * 0.7) * (amp * 0.45);
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(width, height);
+        ctx.closePath();
+
+        ctx.fillStyle = `rgba(${waveColor}, ${0.032 - layer * 0.006})`;
+        ctx.fill();
+
+        ctx.strokeStyle = `rgba(${waveColor}, ${0.12 - layer * 0.03})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      // Falling water droplets that create gentle ripples
+      for (let i = 0; i < drops.length; i++) {
+        const d = drops[i];
+        d.y += d.vy;
+
+        ctx.beginPath();
+        ctx.ellipse(d.x, d.y, d.r * 0.75, d.r * 1.4, 0, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${mistColor}, ${d.alpha})`;
+        ctx.fill();
+
+        if (d.y > height * 0.72 && Math.random() < 0.035) {
+          ripples.push({ x: d.x, y: d.y, r: 2, maxR: 26 + Math.random() * 22, alpha: 0.28 });
+          drops[i] = spawnDrop(false);
+        } else if (d.y > height + 10) {
+          drops[i] = spawnDrop(false);
+        }
+      }
+
+      // Expanding water ripples
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i];
+        rp.r += 0.45;
+        rp.alpha *= 0.965;
+
+        ctx.beginPath();
+        ctx.ellipse(rp.x, rp.y, rp.r, rp.r * 0.38, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(${rippleColor}, ${rp.alpha})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        if (rp.r >= rp.maxR || rp.alpha < 0.02) {
+          ripples.splice(i, 1);
+        }
+      }
+
+      requestAnimationFrame(draw);
+    };
+
+    requestAnimationFrame(draw);
+  }
+</script>
